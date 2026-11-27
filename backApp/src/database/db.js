@@ -28,9 +28,13 @@ export async function initDatabase() {
     await pool.query(`
         CREATE TABLE IF NOT EXISTS productos(
             id INT AUTO_INCREMENT PRIMARY KEY,
-            nombre VARCHAR(100) NOT NULL,
+            titulo VARCHAR(100) NOT NULL,
             precio DECIMAL(10,2) NOT NULL,
+            imagen VARCHAR(500) NOT NULL,
             stock INT NOT NULL DEFAULT 0,
+            categoria VARCHAR(100) NOT NULL,
+            marca VARCHAR(100) DEFAULT NULL,
+            proveedor VARCHAR(100) DEFAULT NULL,
             create_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     `);
