@@ -27,8 +27,11 @@ function Admin () {
       <div className="p-6">
         <h1 className="text-2xl font-bold mb-4">Pagina Admin</h1>
 
-        <Link to="/admin/new" className="bg-amber-700 inline-block text-white py-2 px-4 rounded mb-4">
-            Nuevo Producto
+        <Link
+          to="/admin/new"
+          className="bg-amber-700 inline-block text-white py-2 px-4 rounded mb-4"
+        >
+          Nuevo Producto
         </Link>
 
         <table className="w-full">
@@ -57,9 +60,16 @@ function Admin () {
                 <td>{product.precio}</td>
                 <td>{product.stock}</td>
                 <td>
-                  <button onClick={() => eliminar(product)} title="Eliminar" className="hover:cursor-pointer">
+                  <button
+                    onClick={() => eliminar(product)}
+                    title="Eliminar"
+                    className="hover:cursor-pointer"
+                  >
                     <i className="fa-solid fa-trash-can"></i>
                   </button>
+                  <Link to={`/admin/edit/${product.id}`}>
+                    <i className="fa-solid fa-pen mx-4"></i>
+                  </Link>
                 </td>
               </tr>
             ))}

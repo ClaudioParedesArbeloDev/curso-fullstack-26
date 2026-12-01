@@ -62,25 +62,77 @@ function ProductForm() {
 
     const inputClass = "border rounded p-2 w-full"
 
-    return(
-        <div className="p-6 max-w-md">
-            <h1>{id ? "Editar Producto" : "Nuevo Producto"}</h1>
+    return (
+      <div className="p-6">
+        <h1 className="font-bold text-2xl mb-6">
+          {id ? "Editar Producto" : "Nuevo Producto"}
+        </h1>
+        <div className="flex w-full justify-center">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-1 w-1/3 mx-10">
+            <input
+              onChange={handleChange}
+              name="titulo"
+              placeholder="Titulo..."
+              value={form.titulo}
+              className={inputClass}
+            />
+            <input
+              onChange={handleChange}
+              name="precio"
+              type="number"
+              step="0.01"
+              placeholder="Precio..."
+              value={form.precio}
+              className={inputClass}
+            />
+            <input
+              onChange={handleChange}
+              name="imagen"
+              placeholder="URL de la imagen"
+              value={form.imagen}
+              className={inputClass}
+            />
+            <input
+              onChange={handleChange}
+              name="stock"
+              type="number"
+              placeholder="Stock..."
+              value={form.stock}
+              className={inputClass}
+            />
+            <input
+              onChange={handleChange}
+              name="categoria"
+              placeholder="Categoria..."
+              value={form.categoria}
+              className={inputClass}
+            />
+            <input
+              onChange={handleChange}
+              name="marca"
+              placeholder="Marca..."
+              value={form.marca}
+              className={inputClass}
+            />
+            <input
+              onChange={handleChange}
+              name="proveedor"
+              placeholder="Proveedor..."
+              value={form.proveedor}
+              className={inputClass}
+            />
 
-            <form onSubmit={handleSubmit} className="flex flex-col gap-1">
-                <input onChange={handleChange} name="titulo" placeholder="Titulo..." value={form.titulo} className={inputClass}/>
-                <input onChange={handleChange} name="precio" type="number" step="0.01" placeholder="Precio..." value={form.precio} className={inputClass} />
-                <input onChange={handleChange} name="imagen" placeholder="URL de la imagen" value={form.imagen} className={inputClass} />
-                <input onChange={handleChange} name="stock" type="number" placeholder="Stock..." value={form.stock} className={inputClass} />
-                <input onChange={handleChange} name="categoria" placeholder="Categoria..." value={form.categoria} className={inputClass} />
-                <input onChange={handleChange} name="marca" placeholder="Marca..." value={form.marca} className={inputClass} />
-                <input onChange={handleChange} name="proveedor" placeholder="Proveedor..." value={form.proveedor} className={inputClass} />
-
-                <button type="submit" className="bg-amber-600 text-white px-4 py-2 rounded">
-                    {id ? "Guardar cambios" : "Crear Producto"}
-                </button>
-            </form>
+            <button
+              type="submit"
+              className="bg-amber-600 text-white px-4 py-2 rounded"
+            >
+              {id ? "Guardar cambios" : "Crear Producto"}
+            </button>
+          </form>
+          <img src={form.imagen} alt={form.titulo} className="w-60"/>
         </div>
-    )
+      </div>
+    );
 }
 
 export default ProductForm
