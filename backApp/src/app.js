@@ -1,14 +1,13 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
-import jwt from 'jsonwebtoken';
-import bcrypt from 'bcryptjs';
 
 import { initDatabase } from './database/db.js';
 
 import productosRoutes from './routes/productos.routes.js';
 import usuariosRoutes from './routes/usuarios.routes.js';
 import authRoutes from './routes/auth.routes.js'
+import { verificarToken } from './middleware/auth.js' 
 
 dotenv.config();
 
@@ -22,11 +21,9 @@ app.use(cors({origin: ORIGIN}))
 
 app.use(express.json());
 
-const JWT_SECRET = process.env.JWT_SECRET
-
 
 app.use('/api/products', productosRoutes)
-app.use('/api/users', usuariosRoutes)
+app.use('/api/users', verificarToken, usuariosRoutes)
 app.use('/', authRoutes)
 
 try {
