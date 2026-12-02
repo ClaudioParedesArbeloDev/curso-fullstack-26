@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 //getProducts es la conexion que trae todos los productos y esta alojado en api/productos.js
 import { getProducts } from "../api/productos";
-import Admin from "./admin";
+
 
 function Home() {
   //usamos un hook para todos los productos
